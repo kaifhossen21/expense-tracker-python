@@ -1,0 +1,58 @@
+exp = {}
+def add_expenses():
+    category = input('Please enter the category of the new expense : ')
+    amount = float(input('Please enter the amount of the expense : '))
+    if category in exp :
+        exp[category].append(amount)
+    else:
+        exp[category]= [amount]
+
+def view_expenses():
+    for category , amount in exp.items() :
+        print(f'{category} : {amount}')
+
+def summarize_expenses():
+    total=0
+    end_total =0
+    for category in exp.keys() :
+        total = sum(exp[category])
+        print(f'Total {category} = $ {total} ')
+        end_total += total  
+    print(f'Total spending = $ {end_total} ')
+
+
+def save_expenses():
+    with open('expenses.txt','w') as f :
+        for category,amounts in exp.items():
+            f.write(f'{category} :  {amounts} \n')
+    print('Expenses saved to file !')
+
+def main():
+    while True :
+        print('-----Expense Tracker-----')
+        print('1 : Add expense ')
+        print('2 : View expense ')
+        print('3 : Summarize expense ')
+        print('4 : Save to file ')
+        print('5 : Quit')
+
+        try:
+            choice = int(input('please enter your choice : '))
+        except ValueError :
+            print('Please enter a number !')
+            continue
+        
+        if choice == 1:
+            add_expenses()
+        elif choice == 2 :
+            view_expenses()
+        elif choice == 3 :
+            summarize_expenses()
+        elif choice == 4 :
+            save_expenses()
+        elif choice == 5 :
+            break
+        
+    
+main()
+

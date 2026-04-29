@@ -1,0 +1,100 @@
+tasks=[]
+
+def main():
+    
+    while True : 
+        print("===---To-Do-List---===")
+        print("1.Add Tasks")
+        print("2.View Tasks")
+        print("3.Mark Task Done")
+        print("4.Delete Task")
+        print("5.Quit")
+        choice=int(input("Choice: "))
+
+        if choice == 1:
+            add_task()
+        elif choice ==2 :
+            view_task()
+        elif choice== 3 :
+            mark_done()
+        elif choice== 4:
+            delete_task()
+        elif choice == 5:
+            break
+        else :
+            print('invalid number entered')
+
+
+def add_task():
+    task_name = input('Please enter the task name : ')
+    new_task = { 'id': len(tasks)+1,
+                 'task name': task_name,
+                 'done': False
+                }
+
+    tasks.append(new_task)
+    print('Task added !')
+
+def view_task():
+    for task in tasks :
+        if task['done'] == True:
+            status = 'DONE'
+        else :
+            status = 'INCOMPLETE'
+        print (f"{task['id']}  ,  {status}  ,  {task['task name']}")
+
+
+def mark_done():
+    view_task()
+    select_done = int(input('Please enter task id to be marked as done : '))
+    for task in tasks :
+        if task['id'] == select_done:
+            task['done'] = True
+            print('Marked done !')
+
+def delete_task():
+    view_task()
+    select_delete=int(input('Please enter task id to be deleted : '))
+    for task in tasks :
+        if task['id']== select_delete:
+            tasks.remove(task)
+            print('Task deleted !')
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+main()
+
+        
+1
+
+
+
